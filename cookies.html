@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍪 Cookies · Olive Crumble Compass</title>
+  <!-- Font & premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET & BRAND IDENTITY (same as main) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand-olive: #2c3e2b;
+      --brand-crumble: #d9c8b2;
+      --brand-compass: #b1a696;
+      --brand-cream: #f5efe6;
+      --brand-charcoal: #1e1e1e;
+      --brand-soft: #e7dfd3;
+      --brand-accent: #a67c52;
+      --font-serif: 'Instrument Serif', serif;
+      --font-sans: 'Inter', sans-serif;
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 100px 20px 100px 20px;
+      --shadow-soft: 0 20px 40px -12px rgba(44, 62, 43, 0.08);
+      --shadow-floating: 0 40px 60px -20px rgba(0,0,0,0.06);
+    }
+
+    body {
+      background-color: var(--brand-cream);
+      color: var(--brand-charcoal);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .site-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: var(--shadow-soft);
+      border-radius: 4rem 4rem 2rem 2rem;
+      padding: 2rem 3rem 1.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3, h4, .logo {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: 3.6rem; line-height: 1.1; }
+    h2 { font-size: 2.6rem; margin: 1.8rem 0 0.8rem; }
+    h3 { font-size: 1.8rem; margin: 1.6rem 0 0.6rem; }
+    .text-sans { font-family: var(--font-sans); }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ---------- COMPASS NAV ---------- */
+    .nav-compass {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0 2rem;
+      border-bottom: 2px dashed var(--brand-crumble);
+      flex-wrap: wrap;
+    }
+
+    .logo-concept {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      background: var(--brand-olive);
+      position: relative;
+      box-shadow: 0 0 0 3px var(--brand-crumble);
+    }
+    .logo-icon::after {
+      content: "✦";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--brand-cream);
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+    .logo {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--brand-olive), var(--brand-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo small {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      background: var(--brand-crumble);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: #1e1e1e;
+      -webkit-text-fill-color: #1e1e1e;
+      margin-left: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      background: var(--brand-cream);
+      padding: 0.4rem 1.8rem;
+      border-radius: 80px;
+      flex-wrap: wrap;
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 2px solid transparent; }
+    .nav-links a:hover { border-bottom-color: var(--brand-olive); }
+
+    /* ---------- COOKIES PAGE SPECIFIC ---------- */
+    .cookies-hero {
+      margin: 2.5rem 0 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid var(--brand-soft);
+    }
+    .cookies-hero h1 {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cookies-hero .sub {
+      opacity: 0.6;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+    .cookies-hero .badge {
+      display: inline-block;
+      background: var(--brand-olive);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 0.2rem 1.2rem;
+      border-radius: 100px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .cookie-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0 3.5rem;
+    }
+    .cookie-card {
+      background: var(--brand-cream);
+      padding: 2rem 1.8rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      border-left: 6px solid var(--brand-olive);
+      transition: 0.15s;
+    }
+    .cookie-card h3 {
+      font-size: 1.8rem;
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+    }
+    .cookie-card p {
+      opacity: 0.75;
+      margin: 0.5rem 0 0.8rem;
+    }
+    .cookie-card .tag {
+      display: inline-block;
+      background: var(--brand-crumble);
+      padding: 0.1rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #1e1e1e;
+      margin-right: 0.4rem;
+    }
+
+    .cookie-preference {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 5rem 1rem 5rem 1rem;
+      border: 1px solid rgba(44,62,43,0.06);
+      margin: 2rem 0 4rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .cookie-preference h2 {
+      border-left: 8px solid var(--brand-olive);
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .pref-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--brand-soft);
+    }
+    .pref-row:last-child { border-bottom: none; }
+    .pref-row .label { font-weight: 500; width: 200px; }
+    .pref-row .desc { opacity: 0.7; flex: 1; margin: 0 1rem; }
+    .toggle {
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      background: var(--brand-crumble);
+      border-radius: 40px;
+      position: relative;
+      cursor: default;
+      flex-shrink: 0;
+    }
+    .toggle.on {
+      background: var(--brand-olive);
+    }
+    .toggle.on::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      right: 3px;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: 0.2s;
+    }
+    .toggle.on::after { left: auto; right: 3px; }
+
+    .highlight-box {
+      background: var(--brand-soft);
+      padding: 2rem 2.5rem;
+      border-radius: 4rem 1rem 4rem 1rem;
+      margin: 2rem 0 1.5rem;
+      border-left: 6px solid var(--brand-olive);
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.5rem 1rem;
+      margin: 2rem 0 1rem;
+      font-size: 0.8rem;
+      background: var(--brand-cream);
+      padding: 1.5rem 2rem;
+      border-radius: 80px 20px 80px 20px;
+    }
+    .pages-grid a { opacity: 0.6; transition: 0.2s; }
+    .pages-grid a:hover { opacity: 1; }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--brand-olive);
+      padding: 0.6rem 2rem;
+      border-radius: var(--radius-btn);
+      font-weight: 500;
+      margin-top: 0.8rem;
+      transition: 0.2s;
+      background: transparent;
+      cursor: default;
+    }
+    .btn-outline:hover { background: var(--brand-olive); color: white; }
+
+    /* ---------- FOOTER ---------- */
+    .footer-compass {
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 4px double var(--brand-crumble);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      background: white;
+      border-radius: 4rem 4rem 0 0;
+    }
+    .footer-compass .brand-footer .logo {
+      font-size: 1.8rem;
+    }
+    .footer-compass .col p, .footer-compass .col a {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin: 0.3rem 0;
+    }
+    .footer-compass .col a:hover { opacity: 1; color: var(--brand-olive); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .site-wrapper { padding: 1.5rem; }
+      .footer-compass { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 0.8rem; justify-content: center; }
+      .cookies-hero h1 { font-size: 3rem; }
+    }
+    @media (max-width: 600px) {
+      .nav-compass { flex-direction: column; align-items: start; gap: 1rem; }
+      .footer-compass { grid-template-columns: 1fr; }
+      .pages-grid { grid-template-columns: 1fr 1fr; }
+      .cookie-preference { padding: 1.5rem; }
+      .pref-row { flex-direction: column; align-items: start; gap: 0.3rem; }
+      .pref-row .desc { margin: 0.3rem 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrapper">
+
+  <!-- ======== NAVIGATION ======== -->
+  <nav class="nav-compass">
+    <div class="logo-concept">
+      <div class="logo-icon"></div>
+      <span class="logo">Olive Crumble <small>compass</small></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+  </nav>
+
+  <!-- ======== COOKIES HERO ======== -->
+  <section class="cookies-hero">
+    <span class="badge">🍪 crumble &amp; cookies</span>
+    <h1>Cookies Policy</h1>
+    <div class="sub">Last updated: July 2026 · always fresh</div>
+    <p style="max-width: 700px; margin-top: 0.8rem; opacity:0.75; font-size:1.1rem;">
+      We use cookies to make your journey through the Compass as seamless and thoughtful as possible. 
+      This page explains what we collect, why, and how you can control it.
+    </p>
+  </section>
+
+  <!-- ======== COOKIE CARDS (types) ======== -->
+  <div class="cookie-card-grid">
+    <div class="cookie-card">
+      <h3>🍪 Essential</h3>
+      <p>Necessary for the Compass to function. They keep your session alive and remember your preferences.</p>
+      <div><span class="tag">always active</span><span class="tag">session</span></div>
+    </div>
+    <div class="cookie-card">
+      <h3>📊 Analytics</h3>
+      <p>We use lightweight, anonymous analytics to understand which paths readers enjoy most — no personal data.</p>
+      <div><span class="tag">opt-out</span><span class="tag">privacy-first</span></div>
+    </div>
+    <div class="cookie-card">
+      <h3>⚙️ Preference</h3>
+      <p>Remember your font size, dark mode, and other small settings so the Compass feels like home.</p>
+      <div><span class="tag">optional</span><span class="tag">local</span></div>
+    </div>
+    <div class="cookie-card">
+      <h3>📬 Engagement</h3>
+      <p>We never use tracking or advertising cookies. This is a crumble, not a data factory.</p>
+      <div><span class="tag">none</span><span class="tag">respectful</span></div>
+    </div>
+  </div>
+
+  <!-- ======== PREFERENCE PANEL (interactive UI) ======== -->
+  <div class="cookie-preference">
+    <h2>⚙️ your cookie preference</h2>
+    <p style="opacity:0.7; margin: 0.2rem 0 1.5rem;">Manage your consent below. Essential cookies are always on.</p>
+
+    <div class="pref-row">
+      <span class="label">🍪 Essential</span>
+      <span class="desc">Required for basic navigation &amp; security.</span>
+      <span class="toggle on" style="cursor: default;"></span>
+    </div>
+    <div class="pref-row">
+      <span class="label">📊 Analytics</span>
+      <span class="desc">Help us improve by understanding usage patterns.</span>
+      <span class="toggle on" style="cursor: default;"></span>
+    </div>
+    <div class="pref-row">
+      <span class="label">⚙️ Preferences</span>
+      <span class="desc">Remember your settings across visits.</span>
+      <span class="toggle on" style="cursor: default;"></span>
+    </div>
+    <div class="pref-row">
+      <span class="label">📬 Marketing / tracking</span>
+      <span class="desc">We don't use these — ever.</span>
+      <span class="toggle" style="cursor: default; background: var(--brand-soft);"></span>
+    </div>
+
+    <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <span class="btn-outline" style="cursor: default;">Save preferences</span>
+      <span class="btn-outline" style="background: var(--brand-cream); cursor: default;">Accept all</span>
+      <span style="opacity:0.4; font-size:0.9rem; align-self:center;">You can change anytime</span>
+    </div>
+  </div>
+
+  <!-- ======== DETAILED EXPLANATION ======== -->
+  <div style="background: white; padding: 2rem 2.5rem; border-radius: 4rem 1rem 4rem 1rem; border: 1px solid rgba(44,62,43,0.06); margin: 2rem 0 2.5rem;">
+    <h2 style="border-left: 8px solid var(--brand-olive); padding-left: 1.2rem; margin-top:0;">📖 cookie deep dive</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; margin-top: 1.5rem;">
+      <div>
+        <h4 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400;">What is a cookie?</h4>
+        <p style="opacity:0.8;">A cookie is a small text file stored on your device. We use them to remember your choices and improve your experience — not to track you across the web.</p>
+      </div>
+      <div>
+        <h4 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400;">Your control</h4>
+        <p style="opacity:0.8;">You can adjust your preferences above or in your browser settings. Note that disabling essential cookies may affect the site’s functionality.</p>
+      </div>
+      <div>
+        <h4 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400;">Third-party cookies</h4>
+        <p style="opacity:0.8;">We do not use third-party advertising or tracking cookies. Our analytics are self-hosted and anonymized.</p>
+      </div>
+      <div>
+        <h4 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400;">Updates</h4>
+        <p style="opacity:0.8;">We review this policy regularly. Any changes will be noted here and, if significant, communicated via the Compass.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== CONTACT / MORE ======== -->
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; background: var(--brand-soft); padding: 2rem 2.5rem; border-radius: 4rem 1rem 4rem 1rem; margin: 1.5rem 0 3rem;">
+    <div>
+      <h3 style="margin:0; font-size: 1.8rem;">🍪 crumble questions?</h3>
+      <p style="opacity:0.7; margin:0.2rem 0 0;">We’re transparent about our ingredients. Reach out anytime.</p>
+    </div>
+    <a href="contact.html" class="btn-outline" style="margin:0; background: white;">Talk to the Compass →</a>
+  </div>
+
+  <!-- ======== PAGES GRID (all required) ======== -->
+  <div class="pages-grid">
+    <a href="index.html">Home</a> <a href="#">Blog</a> <a href="categories.html">Categories</a> <a href="about.html">About</a>
+    <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="cookies.html">Cookies</a>
+    <a href="disclamier.html">Disclaimer</a> <a href="#">Editorial Policy</a> <a href="#">Authors</a> <a href="#">Archive</a>
+    <a href="#">Resources</a> <a href="#">FAQ</a> <a href="#">Sitemap</a>
+  </div>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer-compass">
+    <div class="brand-footer">
+      <span class="logo" style="font-size:2rem;">Olive Crumble</span>
+      <p style="opacity:0.5; margin-top:0.3rem;">compass · since 2026</p>
+      <p style="margin-top:1rem; font-size:0.9rem;">A handcrafted atlas for the intellectually hungry.</p>
+    </div>
+    <div class="col">
+      <strong>Navigate</strong>
+      <a href="#">Atlas</a>
+      <a href="#">Fieldnotes</a>
+      <a href="#">Compass</a>
+    </div>
+    <div class="col">
+      <strong>Authority</strong>
+      <a href="#">Editorial</a>
+      <a href="#">Authors</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <strong>Connect</strong>
+      <a href="#">Newsletter</a>
+      <a href="#">RSS</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+  <div style="text-align:center; font-size:0.7rem; opacity:0.3; padding:2rem 0 0.5rem;">© Olive Crumble Compass · premium authority blog</div>
+
+</div> <!-- /site-wrapper -->
+</body>
+</html>

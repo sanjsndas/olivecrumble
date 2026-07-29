@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Olive Crumble Compass</title>
+  <!-- Font & premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET & BRAND IDENTITY (same as original) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand-olive: #2c3e2b;
+      --brand-crumble: #d9c8b2;
+      --brand-compass: #b1a696;
+      --brand-cream: #f5efe6;
+      --brand-charcoal: #1e1e1e;
+      --brand-soft: #e7dfd3;
+      --brand-accent: #a67c52;
+      --font-serif: 'Instrument Serif', serif;
+      --font-sans: 'Inter', sans-serif;
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 100px 20px 100px 20px;
+      --shadow-soft: 0 20px 40px -12px rgba(44, 62, 43, 0.08);
+      --shadow-floating: 0 40px 60px -20px rgba(0,0,0,0.06);
+    }
+
+    body {
+      background-color: var(--brand-cream);
+      color: var(--brand-charcoal);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .site-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: var(--shadow-soft);
+      border-radius: 4rem 4rem 2rem 2rem;
+      padding: 2rem 3rem 1.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3, h4, .logo {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: 3.6rem; line-height: 1.1; }
+    h2 { font-size: 2.6rem; margin: 1.8rem 0 0.8rem; }
+    h3 { font-size: 1.8rem; margin: 1.6rem 0 0.6rem; }
+    .text-sans { font-family: var(--font-sans); }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ---------- NAVIGATION (compass style) ---------- */
+    .nav-compass {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0 2rem;
+      border-bottom: 2px dashed var(--brand-crumble);
+      flex-wrap: wrap;
+    }
+
+    .logo-concept {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      background: var(--brand-olive);
+      position: relative;
+      box-shadow: 0 0 0 3px var(--brand-crumble);
+    }
+    .logo-icon::after {
+      content: "✦";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--brand-cream);
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+    .logo {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--brand-olive), var(--brand-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo small {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      background: var(--brand-crumble);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: #1e1e1e;
+      -webkit-text-fill-color: #1e1e1e;
+      margin-left: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      background: var(--brand-cream);
+      padding: 0.4rem 1.8rem;
+      border-radius: 80px;
+      flex-wrap: wrap;
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 2px solid transparent; }
+    .nav-links a:hover { border-bottom-color: var(--brand-olive); }
+
+    /* ---------- CONTACT PAGE SPECIFIC LAYOUT ---------- */
+    .contact-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin: 3rem 0 4rem;
+      align-items: center;
+    }
+
+    .contact-hero h1 {
+      font-size: 4rem;
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+    }
+    .contact-hero .subhead {
+      font-size: 1.2rem;
+      opacity: 0.7;
+      max-width: 90%;
+      border-left: 4px solid var(--brand-accent);
+      padding-left: 1.5rem;
+    }
+    .contact-meta {
+      background: var(--brand-cream);
+      padding: 2rem 2.5rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-floating);
+    }
+    .contact-meta .detail {
+      display: flex;
+      gap: 1rem;
+      margin: 1.2rem 0;
+      align-items: center;
+    }
+    .contact-meta .detail span:first-child {
+      font-weight: 500;
+      min-width: 60px;
+      color: var(--brand-olive);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin: 2rem 0 5rem;
+    }
+
+    .contact-form {
+      background: var(--brand-soft);
+      padding: 2.5rem 2.8rem;
+      border-radius: 4rem 1rem 4rem 1rem;
+      box-shadow: var(--shadow-floating);
+    }
+    .contact-form label {
+      display: block;
+      font-weight: 500;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid var(--brand-crumble);
+      border-radius: 40px 8px 40px 8px;
+      background: white;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      margin-top: 0.3rem;
+      transition: 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid var(--brand-olive);
+      border-color: transparent;
+    }
+    .contact-form textarea { min-height: 140px; border-radius: 30px 8px 30px 8px; }
+    .contact-form .btn-submit {
+      background: var(--brand-olive);
+      color: white;
+      border: none;
+      padding: 0.8rem 2.8rem;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: var(--font-sans);
+    }
+    .contact-form .btn-submit:hover { background: var(--brand-accent); transform: scale(0.98); }
+
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .info-card {
+      background: white;
+      padding: 1.8rem 2rem;
+      border-radius: 3rem 0.8rem 3rem 0.8rem;
+      border-left: 8px solid var(--brand-crumble);
+      box-shadow: var(--shadow-soft);
+    }
+    .info-card h3 { font-size: 1.4rem; margin: 0 0 0.2rem; }
+    .info-card .detail-line {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin: 0.2rem 0;
+    }
+
+    .team-section {
+      background: var(--brand-cream);
+      padding: 3rem 3rem 4rem;
+      border-radius: 6rem 1rem 6rem 1rem;
+      margin: 3rem 0 5rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .team-member {
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 2rem 0.5rem 2rem 0.5rem;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .team-member .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      background: var(--brand-crumble);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--brand-olive);
+    }
+    .team-member h4 { font-family: var(--font-serif); font-size: 1.4rem; }
+
+    /* ---------- PAGES GRID (same) ---------- */
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.5rem 1rem;
+      margin: 2rem 0 1rem;
+      font-size: 0.8rem;
+      background: var(--brand-cream);
+      padding: 1.5rem 2rem;
+      border-radius: 80px 20px 80px 20px;
+    }
+    .pages-grid a { opacity: 0.6; transition: 0.2s; }
+    .pages-grid a:hover { opacity: 1; }
+
+    /* ---------- FOOTER (unique) ---------- */
+    .footer-compass {
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 4px double var(--brand-crumble);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      background: white;
+      border-radius: 4rem 4rem 0 0;
+    }
+    .footer-compass .brand-footer .logo {
+      font-size: 1.8rem;
+    }
+    .footer-compass .col p, .footer-compass .col a {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin: 0.3rem 0;
+    }
+    .footer-compass .col a:hover { opacity: 1; color: var(--brand-olive); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .site-wrapper { padding: 1.5rem; }
+      .contact-hero { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footer-compass { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 0.8rem; justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-compass { flex-direction: column; align-items: start; gap: 1rem; }
+      .footer-compass { grid-template-columns: 1fr; }
+      .pages-grid { grid-template-columns: 1fr 1fr; }
+      .contact-hero h1 { font-size: 3rem; }
+    }
+
+    .img-placeholder {
+      background: var(--brand-crumble);
+      border-radius: 20px 4px 20px 4px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-olive);
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin: 1rem 0;
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--brand-olive);
+      padding: 0.6rem 2rem;
+      border-radius: var(--radius-btn);
+      font-weight: 500;
+      margin-top: 1.2rem;
+      transition: 0.2s;
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--brand-olive); color: white; }
+  </style>
+</head>
+<body>
+<div class="site-wrapper">
+
+  <!-- ======== NAVIGATION ======== -->
+  <nav class="nav-compass">
+    <div class="logo-concept">
+      <div class="logo-icon"></div>
+      <span class="logo">Olive Crumble <small>compass</small></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" style="border-bottom-color: var(--brand-olive);">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- ======== CONTACT HERO ======== -->
+  <section class="contact-hero">
+    <div>
+      <h1>Let’s<br>orient together</h1>
+      <div class="subhead">We’re a small crew of writers, editors, and compass-makers. Drop us a line — we reply within 24 hours (olive time).</div>
+      <div class="img-placeholder" style="height:100px; margin-top:2rem;">[ contact · olive grove ]</div>
+    </div>
+    <div class="contact-meta">
+      <div class="detail"><span>📬</span><span>hello@olivecrumble.com</span></div>
+      <div class="detail"><span>📞</span><span>+1 (800) 555‑OLIVE</span></div>
+      <div class="detail"><span>📍</span><span>Compass House, 42 Crumble Lane</span></div>
+      <div class="detail"><span>🕰️</span><span>Mon–Fri: 9am – 6pm (CET)</span></div>
+      <div style="margin-top:1.5rem; border-top:1px dashed var(--brand-crumble); padding-top:1.2rem; opacity:0.8;">
+        <p><strong>Press & partnerships:</strong> press@olivecrumble.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CONTACT FORM + INFO CARDS ======== -->
+  <section class="contact-grid">
+    <!-- FORM -->
+    <div class="contact-form">
+      <h2 style="font-size:2rem; margin-top:0;">Send a message</h2>
+      <p style="opacity:0.6; margin-bottom:1.5rem;">We read every note. No bots, no automated replies.</p>
+      <form>
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Maria L." />
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Compass inquiry" />
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us about your compass, your crumbliness, or your olive grove..."></textarea>
+
+        <button type="submit" class="btn-submit">Send →</button>
+      </form>
+    </div>
+
+    <!-- INFO CARDS (right column) -->
+    <div class="contact-info-cards">
+      <div class="info-card">
+        <h3>📮 Postal address</h3>
+        <div class="detail-line">Olive Crumble Compass</div>
+        <div class="detail-line">P.O. Box 1420, 5000 Athens</div>
+        <div class="detail-line">Greece (yes, really)</div>
+      </div>
+      <div class="info-card">
+        <h3>✍️ Editorial</h3>
+        <div class="detail-line">Editor-in-chief: <strong>Elena K.</strong></div>
+        <div class="detail-line">Submissions: <a href="#" style="text-decoration:underline;">submissions@olivecrumble.com</a></div>
+        <div style="margin-top:0.5rem; font-size:0.9rem; opacity:0.7;">We accept pitches, essays, and field notes.</div>
+      </div>
+      <div class="info-card">
+        <h3>🧭 Social compass</h3>
+        <div class="detail-line">🐦 @olivecrumble</div>
+        <div class="detail-line">📸 @olivecrumble_compass</div>
+        <div class="detail-line">📚 Goodreads: Olive Crumble</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== TEAM SECTION ======== -->
+  <section class="team-section">
+    <h2>🧑‍🌾 The compass crew</h2>
+    <p style="opacity:0.6; max-width:600px;">We’re a small, distributed team of writers, foragers, and knowledge cartographers.</p>
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="avatar">📖</div>
+        <h4>Elena K.</h4>
+        <p style="font-size:0.9rem; opacity:0.7;">Editor · olive enthusiast</p>
+      </div>
+      <div class="team-member">
+        <div class="avatar">🌿</div>
+        <h4>Marcus T.</h4>
+        <p style="font-size:0.9rem; opacity:0.7;">Field researcher · crumbliness expert</p>
+      </div>
+      <div class="team-member">
+        <div class="avatar">🧭</div>
+        <h4>Clara W.</h4>
+        <p style="font-size:0.9rem; opacity:0.7;">Compass designer · digital cartographer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== PAGES GRID (all required) ======== -->
+  <div class="pages-grid">
+    <a href="#">Home</a> <a href="#">Blog</a> <a href="#">Categories</a> <a href="#">About</a>
+    <a href="#">Contact</a> <a href="#">Privacy</a> <a href="#">Terms</a> <a href="#">Cookies</a>
+    <a href="#">Disclaimer</a> <a href="#">Editorial Policy</a> <a href="#">Authors</a> <a href="#">Archive</a>
+    <a href="#">Resources</a> <a href="#">FAQ</a> <a href="#">Sitemap</a>
+  </div>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer-compass">
+    <div class="brand-footer">
+      <span class="logo" style="font-size:2rem;">Olive Crumble</span>
+      <p style="opacity:0.5; margin-top:0.3rem;">compass · since 2026</p>
+      <p style="margin-top:1rem; font-size:0.9rem;">A handcrafted atlas for the intellectually hungry.</p>
+    </div>
+    <div class="col">
+      <strong>Navigate</strong>
+      <a href="#">Atlas</a>
+      <a href="#">Fieldnotes</a>
+      <a href="#">Compass</a>
+    </div>
+    <div class="col">
+      <strong>Authority</strong>
+      <a href="#">Editorial</a>
+      <a href="#">Authors</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <strong>Connect</strong>
+      <a href="#">Newsletter</a>
+      <a href="#">RSS</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+  <div style="text-align:center; font-size:0.7rem; opacity:0.3; padding:2rem 0 0.5rem;">© Olive Crumble Compass · premium authority blog</div>
+
+</div> <!-- /site-wrapper -->
+</body>
+</html>
